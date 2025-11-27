@@ -48,43 +48,43 @@ source_datasets:
 
 - **BPE (Byte-Pair Encoding) Tokenizer**: Subword tokenization- config_name: plain_text
 
-  - Trained on 50,000 vocabulary size  features:
+  - Trained on 50,000 vocabulary size features:
 
-  - Optimized for Yorùbá morphology  - name: text
+  - Optimized for Yorùbá morphology - name: text
 
-  - Supports special tokens for downstream NLP tasks    dtype: string
+  - Supports special tokens for downstream NLP tasks dtype: string
 
   splits:
 
-### 4. **Tone Dictionary Builder** 🎵  - name: train
+### 4. **Tone Dictionary Builder** 🎵 - name: train
 
-- Automatic extraction of tone variations for Yorùbá words    num_bytes: 77094396
+- Automatic extraction of tone variations for Yorùbá words num_bytes: 77094396
 
-- Maps base forms to all tonal variations found in corpus    num_examples: 562238
+- Maps base forms to all tonal variations found in corpus num_examples: 562238
 
-- Critical resource for tone-sensitive NLP applications  download_size: 75407454
+- Critical resource for tone-sensitive NLP applications download_size: 75407454
 
   dataset_size: 77094396
 
 ### 5. **Interactive Yorùbá Word Validator** 🎮- config_name: yoruba_text_c3
 
-- Gamified approach to language learning and validation  features:
+- Gamified approach to language learning and validation features:
 
-- Collects human-validated Yorùbá words with meanings  - name: text
+- Collects human-validated Yorùbá words with meanings - name: text
 
-- Community-driven vocabulary building    dtype: string
+- Community-driven vocabulary building dtype: string
 
   splits:
 
-## 🌟 Features  - name: train
+## 🌟 Features - name: train
 
     num_bytes: 77094396
 
-- ✅ **Tone-Aware Processing**: Preserves and normalizes Yorùbá tone marks    num_examples: 562238
+- ✅ **Tone-Aware Processing**: Preserves and normalizes Yorùbá tone marks num_examples: 562238
 
-- ✅ **Scalable Pipeline**: Process millions of sentences efficiently  download_size: 75407454
+- ✅ **Scalable Pipeline**: Process millions of sentences efficiently download_size: 75407454
 
-- ✅ **Multiple Tokenization Strategies**: Word-level and subword tokenization  dataset_size: 77094396
+- ✅ **Multiple Tokenization Strategies**: Word-level and subword tokenization dataset_size: 77094396
 
 - ✅ **Unicode Normalization**: Handles NFD/NFC composition issues---
 
@@ -92,51 +92,49 @@ source_datasets:
 
 - ✅ **Rich Statistics**: Frequency analysis and vocabulary insights# Dataset Card for Yorùbá Text C3
 
-
-
 ## 📋 Table of Contents## Table of Contents
 
 - [Dataset Description](#dataset-description)
 
-- [Installation](#installation)  - [Dataset Summary](#dataset-summary)
+- [Installation](#installation) - [Dataset Summary](#dataset-summary)
 
-- [Quick Start](#quick-start)  - [Supported Tasks and Leaderboards](#supported-tasks-and-leaderboards)
+- [Quick Start](#quick-start) - [Supported Tasks and Leaderboards](#supported-tasks-and-leaderboards)
 
-- [Pipeline Overview](#pipeline-overview)  - [Languages](#languages)
+- [Pipeline Overview](#pipeline-overview) - [Languages](#languages)
 
 - [Usage Examples](#usage-examples)- [Dataset Structure](#dataset-structure)
 
-- [Project Structure](#project-structure)  - [Data Instances](#data-instances)
+- [Project Structure](#project-structure) - [Data Instances](#data-instances)
 
-- [Dataset](#dataset)  - [Data Fields](#data-fields)
+- [Dataset](#dataset) - [Data Fields](#data-fields)
 
-- [Contributing](#contributing)  - [Data Splits](#data-splits)
+- [Contributing](#contributing) - [Data Splits](#data-splits)
 
 - [License](#license)- [Dataset Creation](#dataset-creation)
 
-- [Acknowledgments](#acknowledgments)  - [Curation Rationale](#curation-rationale)
+- [Acknowledgments](#acknowledgments) - [Curation Rationale](#curation-rationale)
 
   - [Source Data](#source-data)
 
-## 🚀 Installation  - [Annotations](#annotations)
+## 🚀 Installation - [Annotations](#annotations)
 
-  - [Personal and Sensitive Information](#personal-and-sensitive-information)
+- [Personal and Sensitive Information](#personal-and-sensitive-information)
 
 ### Prerequisites- [Considerations for Using the Data](#considerations-for-using-the-data)
 
-- Python 3.8 or higher  - [Social Impact of Dataset](#social-impact-of-dataset)
+- Python 3.8 or higher - [Social Impact of Dataset](#social-impact-of-dataset)
 
-- pip package manager  - [Discussion of Biases](#discussion-of-biases)
+- pip package manager - [Discussion of Biases](#discussion-of-biases)
 
   - [Other Known Limitations](#other-known-limitations)
 
 ### Setup- [Additional Information](#additional-information)
 
-  - [Dataset Curators](#dataset-curators)
+- [Dataset Curators](#dataset-curators)
 
-1. **Clone the repository**  - [Licensing Information](#licensing-information)
+1. **Clone the repository** - [Licensing Information](#licensing-information)
 
-```bash  - [Citation Information](#citation-information)
+````bash - [Citation Information](#citation-information)
 
 git clone https://github.com/yourusername/yooba.git  - [Contributions](#contributions)
 
@@ -154,15 +152,15 @@ python -m venv venv- **Leaderboard:**
 
 source venv/bin/activate  # On Windows: venv\Scripts\activate- **Point of Contact:** [Jesujoba Alabi](mailto:alabijesujoba@gmail.com)
 
-```
+````
 
 ### Dataset Summary
 
 3. **Install dependencies**
 
-```bashYorùbá Text C3 was collected from various sources from the web (Bible, JW300, books, news articles, wikipedia, etc)
+````bashYorùbá Text C3 was collected from various sources from the web (Bible, JW300, books, news articles, wikipedia, etc)
 
-pip install -r requirements.txtto compare pre-trained word embeddings (Fasttext and BERT) and embeddings and embeddings trained on curated Yorùbá Texts. 
+pip install -r requirements.txtto compare pre-trained word embeddings (Fasttext and BERT) and embeddings and embeddings trained on curated Yorùbá Texts.
 
 ```The dataset consists of clean texts (i.e texts with proper Yorùbá diacritics) like the Bible & JW300 and noisy texts (
 
@@ -180,15 +178,11 @@ with incorrect or absent diacritics)
 
 python load_yoruba_data.pyFor training word embeddings and language models on Yoruba texts.
 
-```
+````
 
 Extracts the Yorùbá C3 dataset and saves it to plain text format.### Languages
 
-
-
 ### 2. Run the Complete PipelineThe language supported is Yorùbá.
-
-
 
 ```bash## Dataset Structure
 
@@ -242,9 +236,9 @@ python main.pyThe data was created to help introduce resources to new language -
 
 #### Initial Data Collection and Normalization
 
-```
+````
 
-📥 Raw Data (C3 Dataset)The dataset comes from various sources of the web like Bible, JW300, books, news articles, wikipedia, etc. 
+📥 Raw Data (C3 Dataset)The dataset comes from various sources of the web like Bible, JW300, books, news articles, wikipedia, etc.
 
     ↓See Table 1 in the [paper](https://www.aclweb.org/anthology/2020.lrec-1.335/) for the summary of the dataset and statistics
 
@@ -340,15 +334,11 @@ variations = tone_dict.get("ba", [])
 
 print(variations)  # ['ba', 'bà', 'bá', 'bā']### Licensing Information
 
-```
-
-
+````
 
 ## 📁 Project StructureThe data is under the [Creative Commons Attribution-NonCommercial 4.0 ](https://creativecommons.org/licenses/by-nc/4.0/legalcode)
 
-
-
-```### Citation Information
+````### Citation Information
 
 yooba/```
 
@@ -405,7 +395,7 @@ yooba/```
 │
 └── docs/                        # Additional documentation
     └── PIPELINE.md             # Detailed pipeline docs
-```
+````
 
 ## 📊 Dataset
 
@@ -415,6 +405,7 @@ This project uses the **Yorùbá Text C3** dataset:
 - **Source**: [YorubaTwi-Embedding](https://github.com/ajesujoba/YorubaTwi-Embedding/)
 - **License**: CC-BY-NC-4.0
 - **Citation**:
+
 ```bibtex
 @inproceedings{alabi-etal-2020-massive,
     title = "Massive vs. Curated Embeddings for Low-Resourced Languages: the Case of Yoruba and {T}wi",
@@ -428,17 +419,21 @@ This project uses the **Yorùbá Text C3** dataset:
 ## 🎨 Key Technical Highlights
 
 ### Tone Mark Preservation
+
 Yorùbá uses three tones (high, mid, low) represented by diacritics. Our pipeline:
+
 - Maintains all tone marks (àáâ, èé, ẹ́ẹ̀, etc.)
 - Fixes Unicode normalization issues (NFD/NFC)
 - Ensures consistent representation across the corpus
 
 ### Efficient Processing
+
 - Batch processing with progress indicators
 - Memory-efficient streaming for large files
 - Duplicate removal and deduplication
 
 ### Linguistic Accuracy
+
 - Preserves Yorùbá-specific characters: ẹ, ọ, ṣ, gb
 - Handles both oral and nasal vowels
 - Maintains syllabic consonants
@@ -446,6 +441,7 @@ Yorùbá uses three tones (high, mid, low) represented by diacritics. Our pipeli
 ## 🤝 Contributing
 
 We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details on:
+
 - Code style guidelines
 - Pull request process
 - Adding new features
@@ -465,8 +461,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📧 Contact
 
 For questions, suggestions, or collaborations:
+
 - Open an issue on GitHub
-- Email: your.email@example.com
+- Email: adebayoinioluwamarvellous1@gmail.com
 
 ## 🔮 Future Work
 
@@ -479,7 +476,5 @@ For questions, suggestions, or collaborations:
 - [ ] Build Yorùbá spell checker
 
 ---
-
-**Ẹ káàbọ̀ sí Yooba!** (Welcome to Yooba!)
 
 Made with ❤️ for the Yorùbá language and community.

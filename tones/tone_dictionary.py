@@ -6,7 +6,7 @@ from unicodedata import normalize
 
 init(autoreset=True)
 
-# Yoruba tone dictionary builder
+# Yoruba tone dictionary builder 1.0
 print(Fore.CYAN + "\n>>> Yoruba Tone Dictionary Building Phase >>>\n")
 
 input_path = "/Users/mac/Desktop/Yooba/yooba/yoruba_c3/yoruba_text_c3/tone_normalized_yoruba_c3.txt"

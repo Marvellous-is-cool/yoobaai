@@ -77,17 +77,20 @@ This document provides a detailed overview of the Yorùbá text processing pipel
 **Purpose**: Extract and prepare raw Yorùbá text from compressed archives.
 
 **Process**:
+
 1. Open `.gz` compressed file
 2. Read lines with UTF-8 encoding
 3. Strip whitespace and filter empty lines
 4. Save to plain text format
 
 **Statistics**:
+
 - Input: ~75 MB compressed
 - Output: ~77 MB uncompressed
 - Lines: 562,238
 
 **Key Code**:
+
 ```python
 with gzip.open(yoruba_c3_path, 'rt', encoding='utf-8') as f:
     for line in f:
@@ -105,6 +108,7 @@ with gzip.open(yoruba_c3_path, 'rt', encoding='utf-8') as f:
 **Purpose**: Remove noise while preserving linguistic features.
 
 **Process**:
+
 1. Keep only valid Yorùbá characters
 2. Preserve tone marks: À-ỹ, ẹ, ọ, ṣ
 3. Allow basic punctuation: .,?!-
@@ -114,11 +118,13 @@ with gzip.open(yoruba_c3_path, 'rt', encoding='utf-8') as f:
 7. Remove duplicate sentences
 
 **Regex Pattern**:
+
 ```python
 line = re.sub(r"[^A-Za-zÀ-ỹ'' \-.,?!]", " ", line)
 ```
 
-**Impact**: 
+**Impact**:
+
 - Reduces noise significantly
 - Maintains tone integrity
 - Improves downstream processing quality
@@ -132,6 +138,7 @@ line = re.sub(r"[^A-Za-zÀ-ỹ'' \-.,?!]", " ", line)
 **Purpose**: Standardize formatting and typography.
 
 **Process**:
+
 1. **Lowercase**: Convert all text to lowercase
 2. **Spacing**: `' '.join(line.split())` - normalize whitespace
 3. **Punctuation**: Unify variants
@@ -140,6 +147,7 @@ line = re.sub(r"[^A-Za-zÀ-ỹ'' \-.,?!]", " ", line)
    - Ellipsis variants → "..."
 
 **Replacement Map**:
+
 ```python
 replacements = {
     "'": "'",      # Right single quote
@@ -159,8 +167,9 @@ replacements = {
 
 **Purpose**: Fix Unicode composition issues for tone marks.
 
-**Problem**: 
+**Problem**:
 Unicode has two ways to represent accented characters:
+
 - **NFD** (Decomposed): `e` + combining accent (2 code points)
 - **NFC** (Composed): `é` (1 code point)
 
@@ -168,6 +177,7 @@ Unicode has two ways to represent accented characters:
 Map decomposed forms to composed forms for consistency.
 
 **Mapping**:
+
 ```python
 normalize_map = {
     "ẹ": "ẹ",  # Composed form
@@ -177,6 +187,7 @@ normalize_map = {
 ```
 
 **Why This Matters**:
+
 - Ensures consistent character representation
 - Prevents duplicate entries in dictionaries
 - Improves tokenizer accuracy
@@ -191,6 +202,7 @@ normalize_map = {
 **Purpose**: Word-level tokenization with statistics.
 
 **Process**:
+
 1. Convert to lowercase
 2. Remove non-Yorùbá characters
 3. Split on whitespace
@@ -198,16 +210,19 @@ normalize_map = {
 5. Generate vocabulary statistics
 
 **Output**:
+
 - `basic_tokens.json`: All tokens in order
 - `token_frequencies.json`: Sorted by frequency
 
 **Statistics Generated**:
+
 - Total tokens: Millions
 - Unique tokens: Thousands
 - Top 20 most common words
 - Frequency distribution
 
 **Use Cases**:
+
 - Vocabulary analysis
 - Word frequency studies
 - Basic text preprocessing
@@ -222,6 +237,7 @@ normalize_map = {
 **Purpose**: Subword tokenization using Byte-Pair Encoding.
 
 **Configuration**:
+
 ```python
 trainer = trainers.BpeTrainer(
     vocab_size=50000,
@@ -231,12 +247,14 @@ trainer = trainers.BpeTrainer(
 ```
 
 **Advantages**:
+
 - Handles rare/unknown words
 - Captures morphological patterns
 - Efficient vocabulary size
 - Better for neural models
 
 **Normalization**:
+
 - NFD Unicode normalization
 - Lowercase conversion
 - Whitespace pre-tokenization
@@ -244,6 +262,7 @@ trainer = trainers.BpeTrainer(
 **Output**: `yoruba_bpe_tokenizer.json`
 
 **Use Cases**:
+
 - Transformer model input
 - Language modeling
 - Machine translation
@@ -258,21 +277,24 @@ trainer = trainers.BpeTrainer(
 **Purpose**: Extract tone variations for each word.
 
 **Process**:
+
 1. Read normalized corpus
 2. Extract unique words
 3. Strip tones to get base form
 4. Map base form → all tone variants
 
 **Example Entry**:
+
 ```json
 {
-    "ba": ["ba", "bà", "bá"],
-    "ni": ["ni", "ní", "nì"],
-    "se": ["se", "sé", "sè", "ṣe", "ṣé", "ṣè"]
+  "ba": ["ba", "bà", "bá"],
+  "ni": ["ni", "ní", "nì"],
+  "se": ["se", "sé", "sè", "ṣe", "ṣé", "ṣè"]
 }
 ```
 
 **Tone Removal**:
+
 ```python
 replacements = {
     "à": "a", "á": "a",
@@ -286,6 +308,7 @@ replacements = {
 ```
 
 **Applications**:
+
 - Tone prediction models
 - Spell checking with tone awareness
 - Text-to-speech systems
@@ -297,30 +320,39 @@ replacements = {
 ## 🎯 Best Practices
 
 ### 1. **Always Run Stages in Order**
+
 Each stage depends on the output of the previous stage.
 
 ### 2. **Verify Output Quality**
+
 Check file sizes and sample outputs after each stage:
+
 ```bash
 wc -l yoruba_c3/yoruba_text_c3/cleaned_yoruba_c3.txt
 head -n 20 yoruba_c3/yoruba_text_c3/cleaned_yoruba_c3.txt
 ```
 
 ### 3. **Monitor Progress**
+
 All scripts include progress indicators:
+
 ```python
 if (i + 1) % 50000 == 0:
     print(f"Processed {i + 1:,} lines...")
 ```
 
 ### 4. **Backup Important Files**
+
 Before running destructive operations:
+
 ```bash
 cp cleaned_yoruba_c3.txt cleaned_yoruba_c3.txt.backup
 ```
 
 ### 5. **Use Version Control**
+
 Commit after each successful stage:
+
 ```bash
 git add .
 git commit -m "Complete Stage 2: Text cleaning"
@@ -330,27 +362,29 @@ git commit -m "Complete Stage 2: Text cleaning"
 
 ## 📈 Performance Metrics
 
-| Stage | Input Size | Output Size | Processing Time | Lines/sec |
-|-------|-----------|-------------|-----------------|-----------|
-| Loading | 75 MB (gz) | 77 MB | ~10s | 56,000 |
-| Cleaning | 77 MB | ~70 MB | ~30s | 18,700 |
-| Normalization | 70 MB | ~68 MB | ~25s | 22,500 |
-| Tone Fix | 68 MB | ~68 MB | ~15s | 37,500 |
-| Tokenization | 68 MB | ~50 MB | ~40s | 14,000 |
+| Stage         | Input Size | Output Size | Processing Time | Lines/sec |
+| ------------- | ---------- | ----------- | --------------- | --------- |
+| Loading       | 75 MB (gz) | 77 MB       | ~10s            | 56,000    |
+| Cleaning      | 77 MB      | ~70 MB      | ~30s            | 18,700    |
+| Normalization | 70 MB      | ~68 MB      | ~25s            | 22,500    |
+| Tone Fix      | 68 MB      | ~68 MB      | ~15s            | 37,500    |
+| Tokenization  | 68 MB      | ~50 MB      | ~40s            | 14,000    |
 
-*Times are approximate and depend on hardware*
+_Times are approximate and depend on hardware_
 
 ---
 
 ## 🔍 Quality Checks
 
 ### Visual Inspection
+
 ```bash
 # Check random samples
 shuf cleaned_yoruba_c3.txt | head -n 10
 ```
 
 ### Character Distribution
+
 ```python
 from collections import Counter
 text = open('cleaned_yoruba_c3.txt').read()
@@ -359,6 +393,7 @@ print(chars.most_common(30))
 ```
 
 ### Tone Mark Verification
+
 ```bash
 # Count tone marks
 grep -o "ẹ" tone_normalized_yoruba_c3.txt | wc -l
@@ -371,17 +406,21 @@ grep -o "ṣ" tone_normalized_yoruba_c3.txt | wc -l
 ## 🚨 Common Issues
 
 ### Issue 1: Unicode Errors
+
 **Symptom**: Weird characters or encoding errors
 
 **Solution**: Always use UTF-8:
+
 ```python
 with open(file, 'r', encoding='utf-8') as f:
 ```
 
 ### Issue 2: Memory Issues
+
 **Symptom**: Out of memory errors
 
 **Solution**: Process in chunks:
+
 ```python
 with open(input_file) as f:
     for line in f:  # Streaming, not loading all at once
@@ -389,6 +428,7 @@ with open(input_file) as f:
 ```
 
 ### Issue 3: Missing Tone Marks
+
 **Symptom**: Tone marks disappear
 
 **Solution**: Check Unicode normalization and preserve patterns in regex.

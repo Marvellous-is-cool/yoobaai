@@ -5,22 +5,26 @@ First off, thank you for considering contributing to Yooba! It's people like you
 ## 🌟 Ways to Contribute
 
 ### 1. **Report Bugs** 🐛
+
 - Use the GitHub issue tracker
 - Describe the bug clearly
 - Include steps to reproduce
 - Share your environment details (OS, Python version)
 
 ### 2. **Suggest Enhancements** 💡
+
 - Open an issue with the tag "enhancement"
 - Clearly describe your feature idea
 - Explain why it would be useful for the community
 
 ### 3. **Improve Documentation** 📝
+
 - Fix typos or clarify existing docs
 - Add examples and use cases
 - Translate documentation to other languages
 
 ### 4. **Submit Code** 💻
+
 - Fix bugs
 - Add new features
 - Improve performance
@@ -31,28 +35,33 @@ First off, thank you for considering contributing to Yooba! It's people like you
 ### Setting Up Your Development Environment
 
 1. **Fork the repository**
+
 ```bash
 # Click the "Fork" button on GitHub
 ```
 
 2. **Clone your fork**
+
 ```bash
 git clone https://github.com/YOUR_USERNAME/yooba.git
 cd yooba
 ```
 
 3. **Create a virtual environment**
+
 ```bash
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 
 4. **Install dependencies**
+
 ```bash
 pip install -r requirements.txt
 ```
 
 5. **Create a branch for your changes**
+
 ```bash
 git checkout -b feature/your-feature-name
 # or
@@ -69,14 +78,15 @@ git checkout -b fix/your-bug-fix
 - Keep functions focused and modular
 
 **Example:**
+
 ```python
 def normalize_yoruba_text(text: str) -> str:
     """
     Normalize Yorùbá text by fixing tone marks and formatting.
-    
+
     Args:
         text: Raw Yorùbá text with potential encoding issues
-        
+
     Returns:
         Normalized text with proper tone marks
     """
@@ -108,20 +118,25 @@ git commit -m "updates"
 5. **Reference any related issues** in your PR description
 
 **PR Template:**
+
 ```markdown
 ## Description
+
 Brief description of what this PR does
 
 ## Type of Change
+
 - [ ] Bug fix
 - [ ] New feature
 - [ ] Documentation update
 - [ ] Performance improvement
 
 ## Testing
+
 How did you test these changes?
 
 ## Related Issues
+
 Fixes #123
 ```
 
@@ -141,6 +156,7 @@ python tokenizers/basic/tokenize_basic.py
 ## 📖 Documentation Standards
 
 When documenting:
+
 - Use clear, simple language
 - Include code examples
 - Add comments for complex logic
@@ -149,6 +165,7 @@ When documenting:
 ## 🌍 Language Considerations
 
 Since this is a Yorùbá language project:
+
 - Preserve all tone marks (àáèéẹọṣ, etc.)
 - Test with various Yorùbá text inputs
 - Be mindful of Unicode normalization issues
@@ -188,6 +205,7 @@ We especially welcome contributions in these areas:
 ### Our Pledge
 
 We pledge to make participation in our project a harassment-free experience for everyone, regardless of:
+
 - Age, body size, disability
 - Ethnicity, gender identity
 - Level of experience
@@ -198,12 +216,14 @@ We pledge to make participation in our project a harassment-free experience for 
 ### Our Standards
 
 **Positive behavior:**
+
 - Using welcoming and inclusive language
 - Being respectful of differing viewpoints
 - Gracefully accepting constructive criticism
 - Focusing on what is best for the community
 
 **Unacceptable behavior:**
+
 - Trolling, insulting/derogatory comments
 - Public or private harassment
 - Publishing others' private information
@@ -212,6 +232,7 @@ We pledge to make participation in our project a harassment-free experience for 
 ## 🙏 Recognition
 
 Contributors will be recognized in:
+
 - The project README
 - Release notes for significant contributions
 - GitHub contributors page

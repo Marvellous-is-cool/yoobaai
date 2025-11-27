@@ -23,10 +23,10 @@ def clean_yoruba_text(text):
     """Clean Yorùbá text while preserving tone marks."""
     # Remove non-Yorùbá characters
     text = re.sub(r"[^A-Za-zÀ-ỹ'' \-.,?!]", " ", text)
-    
+
     # Normalize whitespace
     text = re.sub(r"\s+", " ", text).strip()
-    
+
     return text
 
 # Example usage
@@ -43,10 +43,10 @@ def normalize_yoruba(text):
     """Normalize Yorùbá text formatting."""
     # Lowercase
     text = text.lower()
-    
+
     # Fix spacing
     text = ' '.join(text.split())
-    
+
     # Unify punctuation
     replacements = {
         "'": "'", """: '"', """: '"',
@@ -54,7 +54,7 @@ def normalize_yoruba(text):
     }
     for old, new in replacements.items():
         text = text.replace(old, new)
-    
+
     return text
 
 # Example usage
@@ -78,13 +78,13 @@ def basic_tokenize(text):
     """Tokenize Yorùbá text into words."""
     # Convert to lowercase
     text = text.lower()
-    
+
     # Keep only Yorùbá characters
     text = re.sub(r"[^a-zàáèéìíòóùúẹọṣń' ]+", " ", text)
-    
+
     # Split into tokens
     tokens = [token.strip() for token in text.split() if token.strip()]
-    
+
     return tokens
 
 # Example usage
@@ -189,11 +189,11 @@ def remove_tones(word):
         "ọ̀": "o", "ọ́": "o", "ọ": "o",
         "ṣ": "s", "ń": "n"
     }
-    
+
     word = word.lower()
     for accented, plain in replacements.items():
         word = word.replace(accented, plain)
-    
+
     return normalize('NFC', word)
 
 # Example usage
@@ -208,7 +208,7 @@ def suggest_tone_corrections(word, tone_dict):
     """Suggest correct tone variants for a word."""
     base = remove_tones(word)
     variations = tone_dict.get(base, [])
-    
+
     if word in variations:
         return f"'{word}' is correct!"
     elif variations:
@@ -235,38 +235,38 @@ from collections import Counter
 
 class YorubaPipeline:
     """Complete Yorùbá text processing pipeline."""
-    
+
     def __init__(self, tokenizer_path=None, tone_dict_path=None):
         self.tokenizer = None
         self.tone_dict = None
-        
+
         if tokenizer_path:
             self.tokenizer = Tokenizer.from_file(tokenizer_path)
-        
+
         if tone_dict_path:
             with open(tone_dict_path, 'r', encoding='utf-8') as f:
                 self.tone_dict = json.load(f)
-    
+
     def clean(self, text):
         """Clean text."""
         text = re.sub(r"[^A-Za-zÀ-ỹ'' \-.,?!]", " ", text)
         text = re.sub(r"\s+", " ", text).strip()
         return text
-    
+
     def normalize(self, text):
         """Normalize text."""
         text = text.lower()
         text = ' '.join(text.split())
-        
+
         replacements = {
             "'": "'", """: '"', """: '"',
             "–": "-", "—": "-"
         }
         for old, new in replacements.items():
             text = text.replace(old, new)
-        
+
         return text
-    
+
     def tokenize(self, text):
         """Tokenize text."""
         if self.tokenizer:
@@ -276,13 +276,13 @@ class YorubaPipeline:
             text = text.lower()
             text = re.sub(r"[^a-zàáèéìíòóùúẹọṣń' ]+", " ", text)
             return [t.strip() for t in text.split() if t.strip()]
-    
+
     def process(self, text):
         """Run complete pipeline."""
         text = self.clean(text)
         text = self.normalize(text)
         tokens = self.tokenize(text)
-        
+
         return {
             'cleaned_text': text,
             'tokens': tokens,
@@ -309,19 +309,19 @@ print(f"Count: {result['token_count']}")
 def process_file(input_path, output_path, pipeline):
     """Process a file of Yorùbá text."""
     results = []
-    
+
     with open(input_path, 'r', encoding='utf-8') as f:
         for i, line in enumerate(f):
             result = pipeline.process(line)
             results.append(result)
-            
+
             if (i + 1) % 1000 == 0:
                 print(f"Processed {i + 1} lines...")
-    
+
     # Save results
     with open(output_path, 'w', encoding='utf-8') as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
-    
+
     print(f"Saved {len(results)} results to {output_path}")
 
 # Example usage
@@ -397,15 +397,15 @@ def analyze_vocabulary(text_file):
     """Analyze vocabulary from a text file."""
     with open(text_file, 'r', encoding='utf-8') as f:
         text = f.read().lower()
-    
+
     # Tokenize
     tokens = re.findall(r"[a-zàáèéìíòóùúẹọṣń]+", text)
-    
+
     # Statistics
     total_tokens = len(tokens)
     unique_tokens = len(set(tokens))
     freq = Counter(tokens)
-    
+
     return {
         'total_tokens': total_tokens,
         'unique_tokens': unique_tokens,
@@ -433,7 +433,7 @@ for word, count in stats['most_common']:
 def find_minimal_pairs(tone_dict):
     """Find words that differ only in tone."""
     minimal_pairs = []
-    
+
     for base, variations in tone_dict.items():
         if len(variations) > 1:
             minimal_pairs.append({
@@ -441,10 +441,10 @@ def find_minimal_pairs(tone_dict):
                 'variants': variations,
                 'count': len(variations)
             })
-    
+
     # Sort by number of variations
     minimal_pairs.sort(key=lambda x: x['count'], reverse=True)
-    
+
     return minimal_pairs
 
 # Example usage
@@ -461,7 +461,7 @@ def analyze_sentence_complexity(sentence, pipeline):
     """Analyze the complexity of a Yorùbá sentence."""
     result = pipeline.process(sentence)
     tokens = result['tokens']
-    
+
     return {
         'sentence': sentence,
         'word_count': len(tokens),
