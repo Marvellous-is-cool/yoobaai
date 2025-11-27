@@ -1,0 +1,17 @@
+# Yooba - Yorùbá NLP Toolkit Requirements
+
+# Core dependencies
+colorama>=0.4.6
+datasets>=2.14.0
+tokenizers>=0.13.3
+
+# Deep Learning (optional, for future model training)
+torch>=2.0.0
+
+# Data processing
+unicodedata2>=15.0.0
+
+# Development tools (optional)
+pytest>=7.4.0
+black>=23.7.0
+flake8>=6.1.0
